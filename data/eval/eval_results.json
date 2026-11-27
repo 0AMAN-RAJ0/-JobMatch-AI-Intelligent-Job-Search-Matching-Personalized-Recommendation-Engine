@@ -1,0 +1,1393 @@
+{
+  "evaluated_at": "2026-11-26T19:48:17.886491+00:00",
+  "dataset_metadata": {
+    "dataset_name": "JobMatch AI Controlled Offline Benchmark v1",
+    "corpus_source": "data/raw/sample_jobs.csv (active listings only)",
+    "active_jobs_evaluated": 210,
+    "num_cases": 20,
+    "binary_relevance_threshold": 2,
+    "grading_rubric": {
+      "3": "Primary domain track + exact seniority fit + preferred location match",
+      "2": "Primary domain track + exact seniority fit (any location) OR close seniority fit + preferred location",
+      "1": "Primary track with close seniority (non-preferred location) OR adjacent domain track with exact seniority fit",
+      "0": "Unrelated track or large seniority mismatch (omitted from sparse relevance_grades map)"
+    },
+    "scope_note": "Small controlled offline benchmark over ~210 active synthetic listings. Measures relative retrieval/ranking behavior across approaches; does not claim web-scale production generalization."
+  },
+  "num_cases_evaluated": 20,
+  "rerank_candidates": 25,
+  "summary": {
+    "bm25": {
+      "mrr": 0.6333,
+      "precision@5": 0.52,
+      "recall@5": 0.2978,
+      "ndcg@5": 0.3958,
+      "precision@10": 0.43,
+      "recall@10": 0.4793,
+      "ndcg@10": 0.4403,
+      "avg_latency_ms": 10.85
+    },
+    "semantic": {
+      "mrr": 0.6618,
+      "precision@5": 0.42,
+      "recall@5": 0.2278,
+      "ndcg@5": 0.4161,
+      "precision@10": 0.4,
+      "recall@10": 0.4452,
+      "ndcg@10": 0.4596,
+      "avg_latency_ms": 15.9
+    },
+    "hybrid": {
+      "mrr": 0.6542,
+      "precision@5": 0.48,
+      "recall@5": 0.265,
+      "ndcg@5": 0.4077,
+      "precision@10": 0.42,
+      "recall@10": 0.4757,
+      "ndcg@10": 0.4601,
+      "avg_latency_ms": 28.85
+    },
+    "hybrid_rerank": {
+      "mrr": 0.6708,
+      "precision@5": 0.53,
+      "recall@5": 0.3076,
+      "ndcg@5": 0.455,
+      "precision@10": 0.435,
+      "recall@10": 0.4845,
+      "ndcg@10": 0.4841,
+      "avg_latency_ms": 342.2
+    },
+    "personalized_weighted": {
+      "mrr": 0.95,
+      "precision@5": 0.74,
+      "recall@5": 0.4639,
+      "ndcg@5": 0.7401,
+      "precision@10": 0.61,
+      "recall@10": 0.7566,
+      "ndcg@10": 0.7783,
+      "avg_latency_ms": 75.92
+    }
+  },
+  "cases": [
+    {
+      "case_id": "EVAL-01",
+      "query": "machine learning intern recommendation ranking models python pytorch",
+      "systems": {
+        "bm25": {
+          "metrics": {
+            "mrr": 1.0,
+            "precision@5": 1.0,
+            "recall@5": 0.3571,
+            "ndcg@5": 0.5444,
+            "precision@10": 0.7,
+            "recall@10": 0.5,
+            "ndcg@10": 0.5777
+          },
+          "latency_ms": 96.45
+        },
+        "semantic": {
+          "metrics": {
+            "mrr": 1.0,
+            "precision@5": 0.8,
+            "recall@5": 0.2857,
+            "ndcg@5": 0.6089,
+            "precision@10": 0.7,
+            "recall@10": 0.5,
+            "ndcg@10": 0.6183
+          },
+          "latency_ms": 17.89
+        },
+        "hybrid": {
+          "metrics": {
+            "mrr": 1.0,
+            "precision@5": 1.0,
+            "recall@5": 0.3571,
+            "ndcg@5": 0.5955,
+            "precision@10": 0.7,
+            "recall@10": 0.5,
+            "ndcg@10": 0.6202
+          },
+          "latency_ms": 22.49
+        },
+        "hybrid_rerank": {
+          "metrics": {
+            "mrr": 1.0,
+            "precision@5": 1.0,
+            "recall@5": 0.3571,
+            "ndcg@5": 0.6346,
+            "precision@10": 0.7,
+            "recall@10": 0.5,
+            "ndcg@10": 0.6062
+          },
+          "latency_ms": 348.58
+        },
+        "personalized_weighted": {
+          "metrics": {
+            "mrr": 1.0,
+            "precision@5": 0.6,
+            "recall@5": 0.2143,
+            "ndcg@5": 0.6657,
+            "precision@10": 0.7,
+            "recall@10": 0.5,
+            "ndcg@10": 0.8074
+          },
+          "latency_ms": 83.46
+        }
+      }
+    },
+    {
+      "case_id": "EVAL-02",
+      "query": "senior applied ML engineer gradient boosted ranking drift monitoring",
+      "systems": {
+        "bm25": {
+          "metrics": {
+            "mrr": 1.0,
+            "precision@5": 0.4,
+            "recall@5": 0.5,
+            "ndcg@5": 0.4053,
+            "precision@10": 0.3,
+            "recall@10": 0.75,
+            "ndcg@10": 0.4606
+          },
+          "latency_ms": 6.28
+        },
+        "semantic": {
+          "metrics": {
+            "mrr": 0.0,
+            "precision@5": 0.0,
+            "recall@5": 0.0,
+            "ndcg@5": 0.0,
+            "precision@10": 0.0,
+            "recall@10": 0.0,
+            "ndcg@10": 0.0
+          },
+          "latency_ms": 18.39
+        },
+        "hybrid": {
+          "metrics": {
+            "mrr": 0.1667,
+            "precision@5": 0.0,
+            "recall@5": 0.0,
+            "ndcg@5": 0.0,
+            "precision@10": 0.3,
+            "recall@10": 0.75,
+            "ndcg@10": 0.2148
+          },
+          "latency_ms": 27.35
+        },
+        "hybrid_rerank": {
+          "metrics": {
+            "mrr": 0.5,
+            "precision@5": 0.4,
+            "recall@5": 0.5,
+            "ndcg@5": 0.2811,
+            "precision@10": 0.2,
+            "recall@10": 0.5,
+            "ndcg@10": 0.2694
+          },
+          "latency_ms": 321.16
+        },
+        "personalized_weighted": {
+          "metrics": {
+            "mrr": 1.0,
+            "precision@5": 0.4,
+            "recall@5": 0.5,
+            "ndcg@5": 0.4053,
+            "precision@10": 0.4,
+            "recall@10": 1.0,
+            "ndcg@10": 0.6069
+          },
+          "latency_ms": 67.37
+        }
+      }
+    },
+    {
+      "case_id": "EVAL-03",
+      "query": "semantic document lookup neural text retrieval and vector indexing intern",
+      "systems": {
+        "bm25": {
+          "metrics": {
+            "mrr": 0.5,
+            "precision@5": 0.6,
+            "recall@5": 0.375,
+            "ndcg@5": 0.3647,
+            "precision@10": 0.5,
+            "recall@10": 0.625,
+            "ndcg@10": 0.4739
+          },
+          "latency_ms": 5.43
+        },
+        "semantic": {
+          "metrics": {
+            "mrr": 1.0,
+            "precision@5": 0.6,
+            "recall@5": 0.375,
+            "ndcg@5": 0.7826,
+            "precision@10": 0.6,
+            "recall@10": 0.75,
+            "ndcg@10": 0.7896
+          },
+          "latency_ms": 16.57
+        },
+        "hybrid": {
+          "metrics": {
+            "mrr": 1.0,
+            "precision@5": 0.6,
+            "recall@5": 0.375,
+            "ndcg@5": 0.6534,
+            "precision@10": 0.5,
+            "recall@10": 0.625,
+            "ndcg@10": 0.6327
+          },
+          "latency_ms": 24.75
+        },
+        "hybrid_rerank": {
+          "metrics": {
+            "mrr": 1.0,
+            "precision@5": 0.4,
+            "recall@5": 0.25,
+            "ndcg@5": 0.6923,
+            "precision@10": 0.3,
+            "recall@10": 0.375,
+            "ndcg@10": 0.643
+          },
+          "latency_ms": 323.56
+        },
+        "personalized_weighted": {
+          "metrics": {
+            "mrr": 0.5,
+            "precision@5": 0.8,
+            "recall@5": 0.5,
+            "ndcg@5": 0.6515,
+            "precision@10": 0.7,
+            "recall@10": 0.875,
+            "ndcg@10": 0.6894
+          },
+          "latency_ms": 65.15
+        }
+      }
+    },
+    {
+      "case_id": "EVAL-04",
+      "query": "NLP transformer fine-tuning hybrid retrieval NDCG reranker engineer",
+      "systems": {
+        "bm25": {
+          "metrics": {
+            "mrr": 1.0,
+            "precision@5": 0.2,
+            "recall@5": 0.1429,
+            "ndcg@5": 0.403,
+            "precision@10": 0.2,
+            "recall@10": 0.2857,
+            "ndcg@10": 0.3933
+          },
+          "latency_ms": 6.01
+        },
+        "semantic": {
+          "metrics": {
+            "mrr": 1.0,
+            "precision@5": 0.4,
+            "recall@5": 0.2857,
+            "ndcg@5": 0.4774,
+            "precision@10": 0.3,
+            "recall@10": 0.4286,
+            "ndcg@10": 0.5223
+          },
+          "latency_ms": 16.19
+        },
+        "hybrid": {
+          "metrics": {
+            "mrr": 0.5,
+            "precision@5": 0.4,
+            "recall@5": 0.2857,
+            "ndcg@5": 0.3211,
+            "precision@10": 0.3,
+            "recall@10": 0.4286,
+            "ndcg@10": 0.3888
+          },
+          "latency_ms": 31.12
+        },
+        "hybrid_rerank": {
+          "metrics": {
+            "mrr": 0.5,
+            "precision@5": 0.4,
+            "recall@5": 0.2857,
+            "ndcg@5": 0.3211,
+            "precision@10": 0.5,
+            "recall@10": 0.7143,
+            "ndcg@10": 0.4762
+          },
+          "latency_ms": 336.19
+        },
+        "personalized_weighted": {
+          "metrics": {
+            "mrr": 1.0,
+            "precision@5": 0.6,
+            "recall@5": 0.4286,
+            "ndcg@5": 0.5014,
+            "precision@10": 0.7,
+            "recall@10": 1.0,
+            "ndcg@10": 0.7328
+          },
+          "latency_ms": 59.09
+        }
+      }
+    },
+    {
+      "case_id": "EVAL-05",
+      "query": "python fastapi backend intern postgres rest api sqlalchemy",
+      "systems": {
+        "bm25": {
+          "metrics": {
+            "mrr": 1.0,
+            "precision@5": 0.8,
+            "recall@5": 0.3333,
+            "ndcg@5": 0.5661,
+            "precision@10": 0.7,
+            "recall@10": 0.5833,
+            "ndcg@10": 0.673
+          },
+          "latency_ms": 6.08
+        },
+        "semantic": {
+          "metrics": {
+            "mrr": 1.0,
+            "precision@5": 0.6,
+            "recall@5": 0.25,
+            "ndcg@5": 0.4156,
+            "precision@10": 0.5,
+            "recall@10": 0.4167,
+            "ndcg@10": 0.4525
+          },
+          "latency_ms": 17.48
+        },
+        "hybrid": {
+          "metrics": {
+            "mrr": 1.0,
+            "precision@5": 0.6,
+            "recall@5": 0.25,
+            "ndcg@5": 0.5035,
+            "precision@10": 0.6,
+            "recall@10": 0.5,
+            "ndcg@10": 0.6133
+          },
+          "latency_ms": 23.95
+        },
+        "hybrid_rerank": {
+          "metrics": {
+            "mrr": 1.0,
+            "precision@5": 0.8,
+            "recall@5": 0.3333,
+            "ndcg@5": 0.5661,
+            "precision@10": 0.5,
+            "recall@10": 0.4167,
+            "ndcg@10": 0.5016
+          },
+          "latency_ms": 389.35
+        },
+        "personalized_weighted": {
+          "metrics": {
+            "mrr": 1.0,
+            "precision@5": 0.8,
+            "recall@5": 0.3333,
+            "ndcg@5": 0.779,
+            "precision@10": 0.8,
+            "recall@10": 0.6667,
+            "ndcg@10": 0.8846
+          },
+          "latency_ms": 74.15
+        }
+      }
+    },
+    {
+      "case_id": "EVAL-06",
+      "query": "api platform service relational database schema migrations query optimization",
+      "systems": {
+        "bm25": {
+          "metrics": {
+            "mrr": 0.3333,
+            "precision@5": 0.6,
+            "recall@5": 0.4286,
+            "ndcg@5": 0.4282,
+            "precision@10": 0.4,
+            "recall@10": 0.5714,
+            "ndcg@10": 0.4025
+          },
+          "latency_ms": 7.49
+        },
+        "semantic": {
+          "metrics": {
+            "mrr": 0.125,
+            "precision@5": 0.0,
+            "recall@5": 0.0,
+            "ndcg@5": 0.0301,
+            "precision@10": 0.2,
+            "recall@10": 0.2857,
+            "ndcg@10": 0.2347
+          },
+          "latency_ms": 12.5
+        },
+        "hybrid": {
+          "metrics": {
+            "mrr": 0.3333,
+            "precision@5": 0.4,
+            "recall@5": 0.2857,
+            "ndcg@5": 0.3515,
+            "precision@10": 0.2,
+            "recall@10": 0.2857,
+            "ndcg@10": 0.3079
+          },
+          "latency_ms": 24.35
+        },
+        "hybrid_rerank": {
+          "metrics": {
+            "mrr": 0.3333,
+            "precision@5": 0.4,
+            "recall@5": 0.2857,
+            "ndcg@5": 0.3731,
+            "precision@10": 0.4,
+            "recall@10": 0.5714,
+            "ndcg@10": 0.426
+          },
+          "latency_ms": 369.69
+        },
+        "personalized_weighted": {
+          "metrics": {
+            "mrr": 1.0,
+            "precision@5": 0.6,
+            "recall@5": 0.4286,
+            "ndcg@5": 0.4815,
+            "precision@10": 0.4,
+            "recall@10": 0.5714,
+            "ndcg@10": 0.58
+          },
+          "latency_ms": 71.67
+        }
+      }
+    },
+    {
+      "case_id": "EVAL-07",
+      "query": "golang fault tolerant event driven backend kafka distributed caching",
+      "systems": {
+        "bm25": {
+          "metrics": {
+            "mrr": 1.0,
+            "precision@5": 0.8,
+            "recall@5": 0.4,
+            "ndcg@5": 0.7168,
+            "precision@10": 0.5,
+            "recall@10": 0.5,
+            "ndcg@10": 0.615
+          },
+          "latency_ms": 6.48
+        },
+        "semantic": {
+          "metrics": {
+            "mrr": 1.0,
+            "precision@5": 0.6,
+            "recall@5": 0.3,
+            "ndcg@5": 0.4951,
+            "precision@10": 0.5,
+            "recall@10": 0.5,
+            "ndcg@10": 0.5314
+          },
+          "latency_ms": 16.91
+        },
+        "hybrid": {
+          "metrics": {
+            "mrr": 1.0,
+            "precision@5": 0.8,
+            "recall@5": 0.4,
+            "ndcg@5": 0.5354,
+            "precision@10": 0.6,
+            "recall@10": 0.6,
+            "ndcg@10": 0.5655
+          },
+          "latency_ms": 26.71
+        },
+        "hybrid_rerank": {
+          "metrics": {
+            "mrr": 1.0,
+            "precision@5": 0.6,
+            "recall@5": 0.3,
+            "ndcg@5": 0.4823,
+            "precision@10": 0.6,
+            "recall@10": 0.6,
+            "ndcg@10": 0.5608
+          },
+          "latency_ms": 345.7
+        },
+        "personalized_weighted": {
+          "metrics": {
+            "mrr": 1.0,
+            "precision@5": 1.0,
+            "recall@5": 0.5,
+            "ndcg@5": 1.0,
+            "precision@10": 0.8,
+            "recall@10": 0.8,
+            "ndcg@10": 0.9189
+          },
+          "latency_ms": 192.51
+        }
+      }
+    },
+    {
+      "case_id": "EVAL-08",
+      "query": "senior high throughput message queue storage consistency architecture",
+      "systems": {
+        "bm25": {
+          "metrics": {
+            "mrr": 0.25,
+            "precision@5": 0.4,
+            "recall@5": 0.2857,
+            "ndcg@5": 0.2006,
+            "precision@10": 0.4,
+            "recall@10": 0.5714,
+            "ndcg@10": 0.3497
+          },
+          "latency_ms": 7.24
+        },
+        "semantic": {
+          "metrics": {
+            "mrr": 1.0,
+            "precision@5": 0.8,
+            "recall@5": 0.5714,
+            "ndcg@5": 0.8195,
+            "precision@10": 0.5,
+            "recall@10": 0.7143,
+            "ndcg@10": 0.7771
+          },
+          "latency_ms": 17.05
+        },
+        "hybrid": {
+          "metrics": {
+            "mrr": 1.0,
+            "precision@5": 0.6,
+            "recall@5": 0.4286,
+            "ndcg@5": 0.497,
+            "precision@10": 0.4,
+            "recall@10": 0.5714,
+            "ndcg@10": 0.5436
+          },
+          "latency_ms": 26.82
+        },
+        "hybrid_rerank": {
+          "metrics": {
+            "mrr": 0.3333,
+            "precision@5": 0.6,
+            "recall@5": 0.4286,
+            "ndcg@5": 0.4994,
+            "precision@10": 0.5,
+            "recall@10": 0.7143,
+            "ndcg@10": 0.5588
+          },
+          "latency_ms": 334.85
+        },
+        "personalized_weighted": {
+          "metrics": {
+            "mrr": 1.0,
+            "precision@5": 1.0,
+            "recall@5": 0.7143,
+            "ndcg@5": 0.9659,
+            "precision@10": 0.7,
+            "recall@10": 1.0,
+            "ndcg@10": 0.9512
+          },
+          "latency_ms": 69.9
+        }
+      }
+    },
+    {
+      "case_id": "EVAL-09",
+      "query": "junior data scientist A/B experiments churn prediction pandas sql",
+      "systems": {
+        "bm25": {
+          "metrics": {
+            "mrr": 0.5,
+            "precision@5": 0.4,
+            "recall@5": 0.3333,
+            "ndcg@5": 0.3336,
+            "precision@10": 0.3,
+            "recall@10": 0.5,
+            "ndcg@10": 0.4381
+          },
+          "latency_ms": 5.44
+        },
+        "semantic": {
+          "metrics": {
+            "mrr": 0.3333,
+            "precision@5": 0.4,
+            "recall@5": 0.3333,
+            "ndcg@5": 0.4337,
+            "precision@10": 0.4,
+            "recall@10": 0.6667,
+            "ndcg@10": 0.5022
+          },
+          "latency_ms": 15.73
+        },
+        "hybrid": {
+          "metrics": {
+            "mrr": 0.5,
+            "precision@5": 0.6,
+            "recall@5": 0.5,
+            "ndcg@5": 0.5213,
+            "precision@10": 0.4,
+            "recall@10": 0.6667,
+            "ndcg@10": 0.5733
+          },
+          "latency_ms": 21.77
+        },
+        "hybrid_rerank": {
+          "metrics": {
+            "mrr": 1.0,
+            "precision@5": 0.8,
+            "recall@5": 0.6667,
+            "ndcg@5": 0.7037,
+            "precision@10": 0.4,
+            "recall@10": 0.6667,
+            "ndcg@10": 0.6693
+          },
+          "latency_ms": 318.2
+        },
+        "personalized_weighted": {
+          "metrics": {
+            "mrr": 1.0,
+            "precision@5": 0.8,
+            "recall@5": 0.6667,
+            "ndcg@5": 0.8243,
+            "precision@10": 0.5,
+            "recall@10": 0.8333,
+            "ndcg@10": 0.8245
+          },
+          "latency_ms": 71.07
+        }
+      }
+    },
+    {
+      "case_id": "EVAL-10",
+      "query": "statistical forecasting funnel diagnostics causal inference dashboards",
+      "systems": {
+        "bm25": {
+          "metrics": {
+            "mrr": 1.0,
+            "precision@5": 0.6,
+            "recall@5": 0.3333,
+            "ndcg@5": 0.3775,
+            "precision@10": 0.5,
+            "recall@10": 0.5556,
+            "ndcg@10": 0.4275
+          },
+          "latency_ms": 5.82
+        },
+        "semantic": {
+          "metrics": {
+            "mrr": 0.5,
+            "precision@5": 0.4,
+            "recall@5": 0.2222,
+            "ndcg@5": 0.2702,
+            "precision@10": 0.3,
+            "recall@10": 0.3333,
+            "ndcg@10": 0.2843
+          },
+          "latency_ms": 14.01
+        },
+        "hybrid": {
+          "metrics": {
+            "mrr": 0.5,
+            "precision@5": 0.6,
+            "recall@5": 0.3333,
+            "ndcg@5": 0.3493,
+            "precision@10": 0.5,
+            "recall@10": 0.5556,
+            "ndcg@10": 0.3962
+          },
+          "latency_ms": 27.65
+        },
+        "hybrid_rerank": {
+          "metrics": {
+            "mrr": 0.5,
+            "precision@5": 0.6,
+            "recall@5": 0.3333,
+            "ndcg@5": 0.3175,
+            "precision@10": 0.4,
+            "recall@10": 0.4444,
+            "ndcg@10": 0.3444
+          },
+          "latency_ms": 298.13
+        },
+        "personalized_weighted": {
+          "metrics": {
+            "mrr": 1.0,
+            "precision@5": 0.8,
+            "recall@5": 0.4444,
+            "ndcg@5": 0.675,
+            "precision@10": 0.8,
+            "recall@10": 0.8889,
+            "ndcg@10": 0.8324
+          },
+          "latency_ms": 76.78
+        }
+      }
+    },
+    {
+      "case_id": "EVAL-11",
+      "query": "full stack web intern typescript react nextjs nodejs postgres",
+      "systems": {
+        "bm25": {
+          "metrics": {
+            "mrr": 1.0,
+            "precision@5": 0.6,
+            "recall@5": 0.2308,
+            "ndcg@5": 0.4024,
+            "precision@10": 0.6,
+            "recall@10": 0.4615,
+            "ndcg@10": 0.5109
+          },
+          "latency_ms": 6.78
+        },
+        "semantic": {
+          "metrics": {
+            "mrr": 1.0,
+            "precision@5": 0.8,
+            "recall@5": 0.3077,
+            "ndcg@5": 0.7603,
+            "precision@10": 0.8,
+            "recall@10": 0.6154,
+            "ndcg@10": 0.835
+          },
+          "latency_ms": 14.04
+        },
+        "hybrid": {
+          "metrics": {
+            "mrr": 1.0,
+            "precision@5": 0.8,
+            "recall@5": 0.3077,
+            "ndcg@5": 0.6642,
+            "precision@10": 0.8,
+            "recall@10": 0.6154,
+            "ndcg@10": 0.7571
+          },
+          "latency_ms": 27.87
+        },
+        "hybrid_rerank": {
+          "metrics": {
+            "mrr": 1.0,
+            "precision@5": 0.8,
+            "recall@5": 0.3077,
+            "ndcg@5": 0.8819,
+            "precision@10": 0.9,
+            "recall@10": 0.6923,
+            "ndcg@10": 0.9099
+          },
+          "latency_ms": 340.39
+        },
+        "personalized_weighted": {
+          "metrics": {
+            "mrr": 1.0,
+            "precision@5": 1.0,
+            "recall@5": 0.3846,
+            "ndcg@5": 1.0,
+            "precision@10": 0.7,
+            "recall@10": 0.5385,
+            "ndcg@10": 0.857
+          },
+          "latency_ms": 67.98
+        }
+      }
+    },
+    {
+      "case_id": "EVAL-12",
+      "query": "product engineer responsive web dashboard frontend bundle performance",
+      "systems": {
+        "bm25": {
+          "metrics": {
+            "mrr": 1.0,
+            "precision@5": 0.4,
+            "recall@5": 0.4,
+            "ndcg@5": 0.4704,
+            "precision@10": 0.2,
+            "recall@10": 0.4,
+            "ndcg@10": 0.3985
+          },
+          "latency_ms": 7.16
+        },
+        "semantic": {
+          "metrics": {
+            "mrr": 0.5,
+            "precision@5": 0.2,
+            "recall@5": 0.2,
+            "ndcg@5": 0.2627,
+            "precision@10": 0.2,
+            "recall@10": 0.4,
+            "ndcg@10": 0.3249
+          },
+          "latency_ms": 13.89
+        },
+        "hybrid": {
+          "metrics": {
+            "mrr": 1.0,
+            "precision@5": 0.2,
+            "recall@5": 0.2,
+            "ndcg@5": 0.3392,
+            "precision@10": 0.2,
+            "recall@10": 0.4,
+            "ndcg@10": 0.4041
+          },
+          "latency_ms": 34.06
+        },
+        "hybrid_rerank": {
+          "metrics": {
+            "mrr": 1.0,
+            "precision@5": 0.4,
+            "recall@5": 0.4,
+            "ndcg@5": 0.4852,
+            "precision@10": 0.2,
+            "recall@10": 0.4,
+            "ndcg@10": 0.4111
+          },
+          "latency_ms": 361.18
+        },
+        "personalized_weighted": {
+          "metrics": {
+            "mrr": 1.0,
+            "precision@5": 0.4,
+            "recall@5": 0.4,
+            "ndcg@5": 0.5087,
+            "precision@10": 0.4,
+            "recall@10": 0.8,
+            "ndcg@10": 0.6501
+          },
+          "latency_ms": 63.54
+        }
+      }
+    },
+    {
+      "case_id": "EVAL-13",
+      "query": "etl batch streaming pipeline engineer apache spark airflow sql",
+      "systems": {
+        "bm25": {
+          "metrics": {
+            "mrr": 0.5,
+            "precision@5": 0.8,
+            "recall@5": 0.4444,
+            "ndcg@5": 0.4924,
+            "precision@10": 0.4,
+            "recall@10": 0.4444,
+            "ndcg@10": 0.4184
+          },
+          "latency_ms": 5.55
+        },
+        "semantic": {
+          "metrics": {
+            "mrr": 1.0,
+            "precision@5": 0.6,
+            "recall@5": 0.3333,
+            "ndcg@5": 0.4555,
+            "precision@10": 0.5,
+            "recall@10": 0.5556,
+            "ndcg@10": 0.525
+          },
+          "latency_ms": 11.56
+        },
+        "hybrid": {
+          "metrics": {
+            "mrr": 0.5,
+            "precision@5": 0.6,
+            "recall@5": 0.3333,
+            "ndcg@5": 0.3969,
+            "precision@10": 0.4,
+            "recall@10": 0.4444,
+            "ndcg@10": 0.3964
+          },
+          "latency_ms": 21.44
+        },
+        "hybrid_rerank": {
+          "metrics": {
+            "mrr": 0.25,
+            "precision@5": 0.4,
+            "recall@5": 0.2222,
+            "ndcg@5": 0.2717,
+            "precision@10": 0.2,
+            "recall@10": 0.2222,
+            "ndcg@10": 0.2462
+          },
+          "latency_ms": 326.97
+        },
+        "personalized_weighted": {
+          "metrics": {
+            "mrr": 1.0,
+            "precision@5": 1.0,
+            "recall@5": 0.5556,
+            "ndcg@5": 0.9479,
+            "precision@10": 0.8,
+            "recall@10": 0.8889,
+            "ndcg@10": 0.9103
+          },
+          "latency_ms": 71.12
+        }
+      }
+    },
+    {
+      "case_id": "EVAL-14",
+      "query": "junior analytics data warehouse partitioned tables ingestion quality checks",
+      "systems": {
+        "bm25": {
+          "metrics": {
+            "mrr": 0.5,
+            "precision@5": 0.6,
+            "recall@5": 0.2727,
+            "ndcg@5": 0.4161,
+            "precision@10": 0.5,
+            "recall@10": 0.4545,
+            "ndcg@10": 0.4472
+          },
+          "latency_ms": 10.65
+        },
+        "semantic": {
+          "metrics": {
+            "mrr": 0.0,
+            "precision@5": 0.0,
+            "recall@5": 0.0,
+            "ndcg@5": 0.0725,
+            "precision@10": 0.0,
+            "recall@10": 0.0,
+            "ndcg@10": 0.0717
+          },
+          "latency_ms": 15.08
+        },
+        "hybrid": {
+          "metrics": {
+            "mrr": 0.3333,
+            "precision@5": 0.2,
+            "recall@5": 0.0909,
+            "ndcg@5": 0.2295,
+            "precision@10": 0.2,
+            "recall@10": 0.1818,
+            "ndcg@10": 0.26
+          },
+          "latency_ms": 21.87
+        },
+        "hybrid_rerank": {
+          "metrics": {
+            "mrr": 1.0,
+            "precision@5": 0.8,
+            "recall@5": 0.3636,
+            "ndcg@5": 0.7059,
+            "precision@10": 0.6,
+            "recall@10": 0.5455,
+            "ndcg@10": 0.6449
+          },
+          "latency_ms": 349.74
+        },
+        "personalized_weighted": {
+          "metrics": {
+            "mrr": 1.0,
+            "precision@5": 0.6,
+            "recall@5": 0.2727,
+            "ndcg@5": 0.8426,
+            "precision@10": 0.4,
+            "recall@10": 0.3636,
+            "ndcg@10": 0.7402
+          },
+          "latency_ms": 57.26
+        }
+      }
+    },
+    {
+      "case_id": "EVAL-15",
+      "query": "containerization kubernetes autoscaling CI/CD model deployment infrastructure",
+      "systems": {
+        "bm25": {
+          "metrics": {
+            "mrr": 0.5,
+            "precision@5": 0.8,
+            "recall@5": 0.3077,
+            "ndcg@5": 0.4636,
+            "precision@10": 0.6,
+            "recall@10": 0.4615,
+            "ndcg@10": 0.4829
+          },
+          "latency_ms": 4.91
+        },
+        "semantic": {
+          "metrics": {
+            "mrr": 1.0,
+            "precision@5": 0.8,
+            "recall@5": 0.3077,
+            "ndcg@5": 0.8304,
+            "precision@10": 0.7,
+            "recall@10": 0.5385,
+            "ndcg@10": 0.7971
+          },
+          "latency_ms": 16.05
+        },
+        "hybrid": {
+          "metrics": {
+            "mrr": 1.0,
+            "precision@5": 0.6,
+            "recall@5": 0.2308,
+            "ndcg@5": 0.6399,
+            "precision@10": 0.6,
+            "recall@10": 0.4615,
+            "ndcg@10": 0.6475
+          },
+          "latency_ms": 24.14
+        },
+        "hybrid_rerank": {
+          "metrics": {
+            "mrr": 1.0,
+            "precision@5": 0.8,
+            "recall@5": 0.3077,
+            "ndcg@5": 0.5598,
+            "precision@10": 0.7,
+            "recall@10": 0.5385,
+            "ndcg@10": 0.6437
+          },
+          "latency_ms": 351.34
+        },
+        "personalized_weighted": {
+          "metrics": {
+            "mrr": 1.0,
+            "precision@5": 1.0,
+            "recall@5": 0.3846,
+            "ndcg@5": 1.0,
+            "precision@10": 0.6,
+            "recall@10": 0.4615,
+            "ndcg@10": 0.8441
+          },
+          "latency_ms": 80.13
+        }
+      }
+    },
+    {
+      "case_id": "EVAL-16",
+      "query": "senior cloud platform observability canary rollout cost profiling",
+      "systems": {
+        "bm25": {
+          "metrics": {
+            "mrr": 0.5,
+            "precision@5": 0.2,
+            "recall@5": 0.2,
+            "ndcg@5": 0.4464,
+            "precision@10": 0.1,
+            "recall@10": 0.2,
+            "ndcg@10": 0.442
+          },
+          "latency_ms": 5.55
+        },
+        "semantic": {
+          "metrics": {
+            "mrr": 1.0,
+            "precision@5": 0.2,
+            "recall@5": 0.2,
+            "ndcg@5": 0.5839,
+            "precision@10": 0.1,
+            "recall@10": 0.2,
+            "ndcg@10": 0.5602
+          },
+          "latency_ms": 14.51
+        },
+        "hybrid": {
+          "metrics": {
+            "mrr": 1.0,
+            "precision@5": 0.2,
+            "recall@5": 0.2,
+            "ndcg@5": 0.6086,
+            "precision@10": 0.2,
+            "recall@10": 0.4,
+            "ndcg@10": 0.6747
+          },
+          "latency_ms": 34.93
+        },
+        "hybrid_rerank": {
+          "metrics": {
+            "mrr": 1.0,
+            "precision@5": 0.2,
+            "recall@5": 0.2,
+            "ndcg@5": 0.6086,
+            "precision@10": 0.2,
+            "recall@10": 0.4,
+            "ndcg@10": 0.6593
+          },
+          "latency_ms": 385.71
+        },
+        "personalized_weighted": {
+          "metrics": {
+            "mrr": 1.0,
+            "precision@5": 0.8,
+            "recall@5": 0.8,
+            "ndcg@5": 0.9097,
+            "precision@10": 0.5,
+            "recall@10": 1.0,
+            "ndcg@10": 0.969
+          },
+          "latency_ms": 70.23
+        }
+      }
+    },
+    {
+      "case_id": "EVAL-17",
+      "query": "C++ linux low level memory profiling multithreaded storage engine",
+      "systems": {
+        "bm25": {
+          "metrics": {
+            "mrr": 0.3333,
+            "precision@5": 0.4,
+            "recall@5": 0.2222,
+            "ndcg@5": 0.2599,
+            "precision@10": 0.6,
+            "recall@10": 0.6667,
+            "ndcg@10": 0.3908
+          },
+          "latency_ms": 6.12
+        },
+        "semantic": {
+          "metrics": {
+            "mrr": 0.1667,
+            "precision@5": 0.0,
+            "recall@5": 0.0,
+            "ndcg@5": 0.0,
+            "precision@10": 0.4,
+            "recall@10": 0.4444,
+            "ndcg@10": 0.1799
+          },
+          "latency_ms": 16.25
+        },
+        "hybrid": {
+          "metrics": {
+            "mrr": 0.5,
+            "precision@5": 0.4,
+            "recall@5": 0.2222,
+            "ndcg@5": 0.1758,
+            "precision@10": 0.5,
+            "recall@10": 0.5556,
+            "ndcg@10": 0.321
+          },
+          "latency_ms": 59.66
+        },
+        "hybrid_rerank": {
+          "metrics": {
+            "mrr": 0.3333,
+            "precision@5": 0.4,
+            "recall@5": 0.2222,
+            "ndcg@5": 0.2599,
+            "precision@10": 0.4,
+            "recall@10": 0.4444,
+            "ndcg@10": 0.3576
+          },
+          "latency_ms": 348.16
+        },
+        "personalized_weighted": {
+          "metrics": {
+            "mrr": 1.0,
+            "precision@5": 0.6,
+            "recall@5": 0.3333,
+            "ndcg@5": 0.6453,
+            "precision@10": 0.7,
+            "recall@10": 0.7778,
+            "ndcg@10": 0.6994
+          },
+          "latency_ms": 72.73
+        }
+      }
+    },
+    {
+      "case_id": "EVAL-18",
+      "query": "compiler optimization CPU cache lock contention binary instrumentation",
+      "systems": {
+        "bm25": {
+          "metrics": {
+            "mrr": 0.5,
+            "precision@5": 0.4,
+            "recall@5": 0.2222,
+            "ndcg@5": 0.4966,
+            "precision@10": 0.5,
+            "recall@10": 0.5556,
+            "ndcg@10": 0.5488
+          },
+          "latency_ms": 6.51
+        },
+        "semantic": {
+          "metrics": {
+            "mrr": 1.0,
+            "precision@5": 0.6,
+            "recall@5": 0.3333,
+            "ndcg@5": 0.6886,
+            "precision@10": 0.5,
+            "recall@10": 0.5556,
+            "ndcg@10": 0.6158
+          },
+          "latency_ms": 18.3
+        },
+        "hybrid": {
+          "metrics": {
+            "mrr": 0.5,
+            "precision@5": 0.6,
+            "recall@5": 0.3333,
+            "ndcg@5": 0.6427,
+            "precision@10": 0.5,
+            "recall@10": 0.5556,
+            "ndcg@10": 0.5772
+          },
+          "latency_ms": 38.41
+        },
+        "hybrid_rerank": {
+          "metrics": {
+            "mrr": 0.3333,
+            "precision@5": 0.4,
+            "recall@5": 0.2222,
+            "ndcg@5": 0.3156,
+            "precision@10": 0.4,
+            "recall@10": 0.4444,
+            "ndcg@10": 0.3842
+          },
+          "latency_ms": 333.92
+        },
+        "personalized_weighted": {
+          "metrics": {
+            "mrr": 0.5,
+            "precision@5": 0.6,
+            "recall@5": 0.3333,
+            "ndcg@5": 0.5148,
+            "precision@10": 0.6,
+            "recall@10": 0.6667,
+            "ndcg@10": 0.5875
+          },
+          "latency_ms": 70.17
+        }
+      }
+    },
+    {
+      "case_id": "EVAL-19",
+      "query": "object detection edge AI model quantization pytorch opencv camera",
+      "systems": {
+        "bm25": {
+          "metrics": {
+            "mrr": 0.25,
+            "precision@5": 0.4,
+            "recall@5": 0.1667,
+            "ndcg@5": 0.1285,
+            "precision@10": 0.6,
+            "recall@10": 0.5,
+            "ndcg@10": 0.3088
+          },
+          "latency_ms": 5.56
+        },
+        "semantic": {
+          "metrics": {
+            "mrr": 0.5,
+            "precision@5": 0.6,
+            "recall@5": 0.25,
+            "ndcg@5": 0.3356,
+            "precision@10": 0.6,
+            "recall@10": 0.5,
+            "ndcg@10": 0.4405
+          },
+          "latency_ms": 18.96
+        },
+        "hybrid": {
+          "metrics": {
+            "mrr": 0.25,
+            "precision@5": 0.4,
+            "recall@5": 0.1667,
+            "ndcg@5": 0.1285,
+            "precision@10": 0.5,
+            "recall@10": 0.4167,
+            "ndcg@10": 0.2848
+          },
+          "latency_ms": 29.13
+        },
+        "hybrid_rerank": {
+          "metrics": {
+            "mrr": 0.3333,
+            "precision@5": 0.4,
+            "recall@5": 0.1667,
+            "ndcg@5": 0.1394,
+            "precision@10": 0.6,
+            "recall@10": 0.5,
+            "ndcg@10": 0.326
+          },
+          "latency_ms": 336.4
+        },
+        "personalized_weighted": {
+          "metrics": {
+            "mrr": 1.0,
+            "precision@5": 0.8,
+            "recall@5": 0.3333,
+            "ndcg@5": 0.745,
+            "precision@10": 0.6,
+            "recall@10": 0.5,
+            "ndcg@10": 0.742
+          },
+          "latency_ms": 65.16
+        }
+      }
+    },
+    {
+      "case_id": "EVAL-20",
+      "query": "deep learning image segmentation OCR perception dataset evaluation",
+      "systems": {
+        "bm25": {
+          "metrics": {
+            "mrr": 0.0,
+            "precision@5": 0.0,
+            "recall@5": 0.0,
+            "ndcg@5": 0.0,
+            "precision@10": 0.0,
+            "recall@10": 0.0,
+            "ndcg@10": 0.0472
+          },
+          "latency_ms": 5.49
+        },
+        "semantic": {
+          "metrics": {
+            "mrr": 0.1111,
+            "precision@5": 0.0,
+            "recall@5": 0.0,
+            "ndcg@5": 0.0,
+            "precision@10": 0.2,
+            "recall@10": 0.5,
+            "ndcg@10": 0.1295
+          },
+          "latency_ms": 16.64
+        },
+        "hybrid": {
+          "metrics": {
+            "mrr": 0.0,
+            "precision@5": 0.0,
+            "recall@5": 0.0,
+            "ndcg@5": 0.0,
+            "precision@10": 0.0,
+            "recall@10": 0.0,
+            "ndcg@10": 0.0231
+          },
+          "latency_ms": 28.49
+        },
+        "hybrid_rerank": {
+          "metrics": {
+            "mrr": 0.0,
+            "precision@5": 0.0,
+            "recall@5": 0.0,
+            "ndcg@5": 0.0,
+            "precision@10": 0.0,
+            "recall@10": 0.0,
+            "ndcg@10": 0.0442
+          },
+          "latency_ms": 324.84
+        },
+        "personalized_weighted": {
+          "metrics": {
+            "mrr": 1.0,
+            "precision@5": 0.6,
+            "recall@5": 0.75,
+            "ndcg@5": 0.7386,
+            "precision@10": 0.4,
+            "recall@10": 1.0,
+            "ndcg@10": 0.7379
+          },
+          "latency_ms": 68.93
+        }
+      }
+    }
+  ]
+}

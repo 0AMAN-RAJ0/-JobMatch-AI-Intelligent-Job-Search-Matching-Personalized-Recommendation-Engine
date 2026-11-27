@@ -1,0 +1,54 @@
+{
+  "trained_at": "2026-11-26T20:12:03.828968+00:00",
+  "model_path": "C:\\Users\\amanr\\.vscode\\Projects\\JOBMATCH AI\\jobmatch-ai\\models\\xgb_ltr.json",
+  "objective": "rank:ndcg",
+  "cv_strategy": "5-fold GroupKFold (grouped by candidate persona; zero group leakage)",
+  "num_candidate_groups": 20,
+  "num_total_pairs": 4200,
+  "feature_names": [
+    "semantic_similarity",
+    "skill_match_ratio",
+    "matched_skill_count",
+    "missing_skill_count",
+    "role_match",
+    "experience_match",
+    "experience_gap",
+    "location_match",
+    "interaction_adjustment",
+    "job_skill_count"
+  ],
+  "feature_importances_gain": {
+    "matched_skill_count": 0.4027,
+    "skill_match_ratio": 0.2286,
+    "missing_skill_count": 0.1502,
+    "experience_match": 0.1171,
+    "role_match": 0.0457,
+    "location_match": 0.0241,
+    "experience_gap": 0.018,
+    "semantic_similarity": 0.0136,
+    "interaction_adjustment": 0.0,
+    "job_skill_count": 0.0
+  },
+  "observed_cv_comparison": {
+    "personalized_weighted_baseline": {
+      "mrr": 0.95,
+      "precision@5": 0.74,
+      "recall@5": 0.4639,
+      "ndcg@5": 0.7401,
+      "precision@10": 0.61,
+      "recall@10": 0.7566,
+      "ndcg@10": 0.7783
+    },
+    "xgboost_ltr_oof": {
+      "mrr": 1.0,
+      "precision@5": 0.97,
+      "recall@5": 0.6313,
+      "ndcg@5": 0.9967,
+      "precision@10": 0.77,
+      "recall@10": 0.9139,
+      "ndcg@10": 0.9844,
+      "avg_predict_ms": 2.2
+    }
+  },
+  "caveat": "Trained on 20 labeled persona groups over ~210 synthetic active jobs. Use out-of-fold CV metrics as a relative proof-of-concept; retrain on real user interactions before production rollout."
+}
